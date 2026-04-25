@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>welcame</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f0f0f;
+            color: white;
+            text-align: center;
+        }
+
+        .nav {
+            background: black;
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+        }
+
+        .nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .hero {
+            margin-top: 80px;
+        }
+
+        img {
+            width: 150px;
+            border-radius: 50%;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: cyan;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .hero {
+    animation: fadeIn 1.5s ease;
+}
+
+.card {
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="#">Home</a>
+    <a href="#">Projects</a>
+</div>
+<div class="card">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="msgName" placeholder="اسمك"><br><br>
+        <textarea id="msgText" placeholder="اكتب رسالتك"></textarea><br><br>
+        <button type="submit">ابعت</button>
+    </form>
+
+    <p id="msgResult"></p>
+</div>
+<div class="hero">
+    <img src="https://i.postimg.cc/L86bHpG1/FB-IMG-1774033550918.jpg" width="200" onclick="this.style.width='300px'">
+    <h1 id="name">Your Name</h1>
+    <button onclick="changeName()">غير الاسم</button>
+</div>
+
+<div class="card">
+    <h2>𝕵 & 𝕾 𝕽𝖊𝖆𝖑𝖒</h2>
+    <p>اهلا بيك</p>
+    <p>My First Website 🔥</p>
+</div>
+<script>
+
+</script>
+<script>
+function changeName() {
+    var name = prompt("اكتب اسمك");
+    if (name) {
+        document.getElementById("name").innerHTML = name;
+    }
+}
+function sendMessage(e) {
+    e.preventDefault();
+
+    var name = document.getElementById("msgName").value;
+    var msg = document.getElementById("msgText").value;
+
+    if (name == "" || msg == "") {
+        alert("اكتب البيانات الأول ❌");
+        return;
+    }
+
+    document.getElementById("msgResult").innerHTML =
+        "تم الإرسال يا " + name + " 👊";
+
+    document.getElementById("msgName").value = "";
+    document.getElementById("msgText").value = "";
+}
+</script>
+<script>
+
+</script>
+
+</body>
+</html>
